@@ -1,6 +1,7 @@
 # ClaudeChatBotCTK
 ## Work In Progress...
 ![img.png](readme-assets/img.png)
+
 Screenshot from the app
 
 ## Description
