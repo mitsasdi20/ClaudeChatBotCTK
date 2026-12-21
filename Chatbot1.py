@@ -33,17 +33,10 @@ Personas = {
 messages = []
 
 
-
-
-
 def stream(ai):
     with client.messages.stream(model=MODEL, max_tokens=1000, system=ai, messages=messages) as souvlaki:
         for words in souvlaki.text_stream:
             window.after(0, add, words)
-
-
-
-
 
 def add(text):
     chat.insert("end", text)
@@ -57,12 +50,6 @@ def send():
     btn_send.configure(state="disabled", text="...")
     threading.Thread(target=stream, args=(Personas[seg_sys.get()],), daemon=True).start()
 
-
-
-
-
-
-
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -#
 
 seg_sys = ctk.CTkSegmentedButton(
@@ -71,7 +58,6 @@ seg_sys = ctk.CTkSegmentedButton(
 )
 seg_sys.set("Happy")
 seg_sys.pack(padx=10, pady=10)
-
 
 chat = ctk.CTkTextbox(
     window,
@@ -94,10 +80,6 @@ btn_send = ctk.CTkButton(
     command=send,
 )
 btn_send.pack(padx=10, pady=10)
-
-
-
-
 
 # --------------------------------------------------------------------------------------------------------------------#
 window.geometry("650x800")
