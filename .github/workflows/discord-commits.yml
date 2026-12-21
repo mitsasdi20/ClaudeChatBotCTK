@@ -14,13 +14,40 @@ jobs:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           ROLE_ID: "1584610031410745445"
         run: |
-          COMMITS=$(jq -c '[.commits[] | {id: .id[0:7], message: .message, url: .url, author: .author.name}]' "$GITHUB_EVENT_PATH")
+          COMMITS=$(jq -c '[.commits[] | {id: .id[0:7], message: (.message | split("\n")[0]), url: .url, author: .author.name}]' "$GITHUB_EVENT_PATH")
           COUNT=$(echo "$COMMITS" | jq 'length')
-          LINES=$(echo "$COMMITS" | jq -r '.[] | "• [`\(.id)`](\(.url)) \(.message) — **\(.author)**"')
+          LINES=$(echo "$COMMITS" | jq -r '.[] | "**• Commit ID:** [`\(.id)`](\(.url))\n**• Μήνυμα:** \(.message)\n**• Συγγραφέας:** \(.author)\n"' | head -c 3500)
+          REPO_URL="https://github.com/${{ github.repository }}"
+          BRANCH="${{ github.ref_name }}"
+          PUSHER="${{ github.actor }}"
 
           PAYLOAD=$(jq -n \
-            --arg content "<@&$ROLE_ID> Νέο push στο **${{ github.repository }}** (\`${{ github.ref_name }}\`) — **${COUNT}** commit(s):" \
+            --arg content "<@&$ROLE_ID> Έγινε νέο update στο **${{ github.repository }}**!" \
+            --arg title "Νέο Push στο ${{ github.repository }}" \
+            --arg url "$REPO_URL" \
             --arg desc "$LINES" \
-            '{content: $content, embeds: [{description: $desc, color: 5793266}]}')
+            --arg repo "[${{ github.repository }}]($REPO_URL)" \
+            --arg branch "\`$BRANCH\`" \
+            --arg count "$COUNT" \
+            --arg pusher "$PUSHER" \
+            '{
+              content: $content,
+              embeds: [{
+                title: $title,
+                url: $url,
+                color: 5793266,
+                fields: [
+                  { name: "Repository", value: $repo, inline: true },
+                  { name: "Branch", value: $branch, inline: true },
+                  { name: "Σύνολο Commits", value: $count, inline: true },
+                  { name: "Ανέβηκε από", value: $pusher, inline: false },
+                  { name: "Λεπτομέρειες Commits", value: $desc, inline: false }
+                ],
+                footer: { text: "GitHub Actions • Auto Commit Alert" }
+              }]
+            }')
 
           curl -sf -H "Content-Type: application/json" -d "$PAYLOAD" "$WEBHOOK_URL"
+
+# This is AI generated!
+# Join my Discord: https://discord.gg/4Abu5c7YHa
