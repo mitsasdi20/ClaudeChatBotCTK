@@ -31,6 +31,6 @@ The project is currently a work in progress, with more features and improvements
 - 1TB Patriot P300 M.2
 
 ## ToDo
-I want to add support for English too
+- I want to add support for English too
 
 
