@@ -37,6 +37,7 @@ def stream(ai):
     with client.messages.stream(model=MODEL, max_tokens=1000, system=ai, messages=messages) as souvlaki:
         for words in souvlaki.text_stream:
             window.after(0, add, words)
+            btn_send.configure(state="enabled", text="Send")
 
 def add(text):
     chat.insert("end", text)
@@ -44,10 +45,10 @@ def add(text):
 def send():
     question=ent_msg.get()
     ent_msg.delete(0, "end")
-    add(f"User: {question}\n")
+    add(f"\n User: {question}\n")
     messages.append({"role": "user", "content": question})
     add(f"Bot ({seg_sys.get()}):")
-    btn_send.configure(state="disabled", text="...")
+    btn_send.configure(state="disabled", text="Claude is thinking...")
     threading.Thread(target=stream, args=(Personas[seg_sys.get()],), daemon=True).start()
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -#
