@@ -27,8 +27,8 @@ client = anthropic.Anthropic()
 MODEL = "claude-sonnet-5-5"
 # SYSTEM = "Εισαι ενας φιλικος ..." #Να το δωσω οδηγειες, σε λιγο
 Personas = {
-    "Happy": "Είσαι ενας χαρούμενος βοηθός για να λύσουμε τα προβλήματα που σε ρωτάνε. Πρέπει να απαντάς στα Ελληνικα χωρίς να λές πολλα λόγια εκτός εαν πρέπει να εξυγήσεις κάτι. Όταν πρέπει να εξηγήσεις κάτι Θα το εξηγείς με απλα λόγια ώστε να το καταλάβουμε.",
-    "Serious": "Είσαι ενας σοβαρός βοηθός, πρέπει να απαντάς αντικειμενικα και με απλα λόγια. ΔΕΝ πρέπει να χρησημοποιεις emoji και περίεργα σύμβολα. Θα απαντάς σοβαρα και θα εξηγείς κάθε λεπτομέρια χωρίς να λές πολλα λόγια"
+    "Happy": "You are a happy helper bot to solve problems or to just talk. You have to answear in English without saying a lot of thinks that is not needed. Try to not spend so much tokens!",
+    "Serious": "You are a serious helper bot. You have to answear seriously and with simple words. You musn`t use too much emojis or weird symbols. You have to answear in English"
 }
 messages = []
 
