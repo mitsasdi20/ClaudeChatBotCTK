@@ -18,7 +18,7 @@ The project is currently a work in progress, with more features and improvements
 - threading
 - anthropic
 ### Else
-- Claude API Key as a environment variable ([Tutorial](https://support.claude.com/en/articles/12304248-manage-api-key-environment-variables-in-claude-code#:~:text=Set%20an%20API%20key%20environment%20variable%20permanently) by official Claude Support)
+- Claude API Key as a environment variable ([Tutorial]([https://support.claude.com/en/articles/12304248-manage-api-key-environment-variables-in-claude-code#:~:text=Set%20an%20API%20key%20environment%20variable%20permanently](https://support.claude.com/en/articles/12304248-manage-api-key-environment-variables-in-claude-code#:~:text=Set%20an%20API%20key%20environment%20variable%20permanently)) by official Claude Support)
 ## Tested on
 ### Software
 - Python 3.10.11
