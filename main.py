@@ -29,7 +29,6 @@ Personas = {
 }
 messages = []
 
-
 def stream(ai):
     with client.messages.stream(model=MODEL, max_tokens=1000, system=ai, messages=messages) as souvlaki:
         for words in souvlaki.text_stream:
@@ -61,7 +60,6 @@ chat = ctk.CTkTextbox(
     window,
     width=500,
     height=530,
-    # warp="word",
 )
 chat.pack(padx=10, pady=10)
 
