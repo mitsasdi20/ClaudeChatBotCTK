@@ -11,21 +11,18 @@ window.title("Claude AI ChatBot (By Mitsasdi20)")
 def on_select(value):
      ctk.set_appearance_mode(value)
 
-
 segmented = ctk.CTkSegmentedButton(
     window,
     values=["Dark", "Light"],
     command=on_select
 )
 segmented.set("Dark")
-segmented.place(x=705, y=10)
-
+segmented.place(x=555, y=10)
 
 # --------------------------------------------------------------------------------------------------------------------#
 
 client = anthropic.Anthropic()
 MODEL = "claude-sonnet-5-5"
-# SYSTEM = "Εισαι ενας φιλικος ..." #Να το δωσω οδηγειες, σε λιγο
 Personas = {
     "Happy": "You are a happy helper bot to solve problems or to just talk. You have to answear in English without saying a lot of thinks that is not needed. Try to not spend so much tokens!",
     "Serious": "You are a serious helper bot. You have to answear seriously and with simple words. You musn`t use too much emojis or weird symbols. You have to answear in English"
@@ -58,7 +55,7 @@ seg_sys = ctk.CTkSegmentedButton(
     values=list(Personas),
 )
 seg_sys.set("Happy")
-seg_sys.pack(padx=10, pady=10)
+seg_sys.pack(pady=10)
 
 chat = ctk.CTkTextbox(
     window,
@@ -82,6 +79,6 @@ btn_send = ctk.CTkButton(
 )
 btn_send.pack(padx=10, pady=10)
 
-# --------------------------------------------------------------------------------------------------------------------#
+# ---------------------------------------------------------------------------------------------------------------------#
 window.geometry("650x800")
 window.mainloop()
