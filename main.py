@@ -38,7 +38,7 @@ def stream(ai):
 def add(text):
     chat.insert("end", text)
 
-def send():
+def send(event=None):
     question=ent_msg.get()
     ent_msg.delete(0, "end")
     add(f"\n User: {question}\n")
@@ -78,5 +78,6 @@ btn_send = ctk.CTkButton(
 btn_send.pack(padx=10, pady=10)
 
 # ---------------------------------------------------------------------------------------------------------------------#
+window.bind('<Return>', send)
 window.geometry("650x800")
 window.mainloop()
