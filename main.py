@@ -2,98 +2,99 @@ import customtkinter as ctk
 import anthropic
 import threading
 
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("dark-blue")
-
-window = ctk.CTk()
-window.title("Claude AI ChatBot (By Mitsasdi20)")
-
-def on_select(value):
-     ctk.set_appearance_mode(value)
-
-segmented = ctk.CTkSegmentedButton(
-    window,
-    values=["Dark", "Light"],
-    command=on_select
-)
-segmented.set("Dark")
-segmented.place(x=555, y=10)
-
 # --------------------------------------------------------------------------------------------------------------------#
 
-client = anthropic.Anthropic()
-MODEL = "claude-sonnet-5-5"
-Personas = {
-    "Happy": "You are a happy helper bot to solve problems or to just talk. You have to answear in English without saying a lot of thinks that is not needed. Try to not spend so much tokens!",
-    "Serious": "You are a serious helper bot. You have to answear seriously and with simple words. You musn`t use too much emojis or weird symbols. You have to answear in English"
-}
-messages = []
+class ChatApp(ctk.CTk):
 
-def stream(ai):
-    with client.messages.stream(model=MODEL, max_tokens=1000, system=ai, messages=messages) as s:
-        for words in s.text_stream:
-            window.after(0, add, words)
-            btn_send.configure(state="enabled", text="Send")
+    def __init__(self):
+        super().__init__()
+        self.title("Claude AI ChatBot (By Mitsasdi20)")
+        ctk.set_appearance_mode("dark")
+        ctk.set_default_color_theme("dark-blue")
+        self.client = anthropic.Anthropic()
+        self.MODEL = "claude-sonnet-5-5"
+        self.messages = []
+        self.Personas = {
+            "Happy": "You are a happy helper bot to solve problems or to just talk. You have to answear in English without saying a lot of thinks that is not needed. Try to not spend so much tokens!",
+            "Serious": "You are a serious helper bot. You have to answear seriously and with simple words. You musn`t use too much emojis or weird symbols. You have to answear in English"
+        }
+        self.segmented = ctk.CTkSegmentedButton(
+            self,
+            values=["Dark", "Light"],
+            command=self.on_select
+        )
+        self.segmented.set("Dark")
+        self.segmented.place(x=555, y=10)
+        self.geometry("650x800")
+        self.bind('<Return>', self.send)
 
-def add(text):
-    chat.insert("end", text)
+#-------widgets
+        self.seg_sys = ctk.CTkSegmentedButton(
+            self,
+            values=list(self.Personas),
+        )
+        self.seg_sys.set("Happy")
+        self.seg_sys.pack(pady=10)
 
-def send(event=None):
-    question=ent_msg.get()
-    if question == 'exit':
-        window.quit()
-    else:
-        ent_msg.delete(0, "end")
-        add(f"\n User: {question}\n")
-        messages.append({"role": "user", "content": question})
-        add(f"Bot ({seg_sys.get()}):")
-        btn_send.configure(state="disabled", text="Claude is thinking...")
-        threading.Thread(target=stream, args=(Personas[seg_sys.get()],), daemon=True).start()
+        self.chat = ctk.CTkTextbox(
+            self,
+            width=500,
+            height=530,
+        )
+        self.chat.pack(padx=10, pady=10)
 
-def clear():
-    ent_msg.delete(0, "end")
-    chat.delete("1.0", "end")
-    messages.clear()
-    btn_send.configure(state="normal", text="Send")
+        self.ent_msg = ctk.CTkEntry(
+            self,
+            placeholder_text="Type a message to send",
+            width=450,
+        )
+        self.ent_msg.pack(padx=10, pady=10)
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -#
+        self.btn_send = ctk.CTkButton(
+            self,
+            text="Send",
+            command=self.send,
+        )
+        self.btn_send.pack(padx=10, pady=10)
 
-seg_sys = ctk.CTkSegmentedButton(
-    window,
-    values=list(Personas),
-)
-seg_sys.set("Happy")
-seg_sys.pack(pady=10)
+        self.btn_clear = ctk.CTkButton(
+            self,
+            text="Clear",
+            command=self.clear,
+        )
+        self.btn_clear.pack(pady=10)
+        self.mainloop()
 
-chat = ctk.CTkTextbox(
-    window,
-    width=500,
-    height=530,
-)
-chat.pack(padx=10, pady=10)
+#------- defs / no more widgets!
+    def on_select(self, value):
+        ctk.set_appearance_mode(value)
 
-ent_msg = ctk.CTkEntry(
-    window,
-    placeholder_text="Type a message to send",
-    width=450,
-)
-ent_msg.pack(padx=10, pady=10)
+    def stream(self, ai):
+        with self.client.messages.stream(model=self.MODEL, max_tokens=1000, system=ai, messages=self.messages) as s:
+            for words in s.text_stream:
+                self.after(0, self.add, words)
+                self.btn_send.configure(state="enabled", text="Send")
 
-btn_send = ctk.CTkButton(
-    window,
-    text="Send",
-    command=send,
-)
-btn_send.pack(padx=10, pady=10)
+    def add(self, text):
+        self.chat.insert("end", text)
 
-btn_clear = ctk.CTkButton(
-    window,
-    text="Clear",
-    command=clear,
-)
-btn_clear.pack(pady=10)
+    def send(self, event=None):
+        question=self.ent_msg.get()
+        if question == 'exit':
+            self.quit()
+        else:
+            self.ent_msg.delete(0, "end")
+            self.add(f"\n User: {question}\n")
+            self.messages.append({"role": "user", "content": question})
+            self.add(f"Bot ({self.seg_sys.get()}):")
+            self.btn_send.configure(state="disabled", text="Claude is thinking...")
+            threading.Thread(target=self.stream, args=(self.Personas[self.seg_sys.get()],), daemon=True).start()
 
-# ---------------------------------------------------------------------------------------------------------------------#
-window.bind('<Return>', send)
-window.geometry("650x800")
-window.mainloop()
+    def clear(self):
+        self.ent_msg.delete(0, "end")
+        self.chat.delete("1.0", "end")
+        self.messages.clear()
+        self.btn_send.configure(state="normal", text="Send")
+
+app = ChatApp()
+
