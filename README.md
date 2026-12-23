@@ -1,5 +1,6 @@
 # ClaudeChatBotCTK
-![App.gif](readme-assets/App.gif)
+
+<img src="readme-assets/App.gif" alt="App Screenshot" width="489"/>
 
 ## Description
 
@@ -28,7 +29,8 @@ The project is currently a work in progress, with more features and improvements
 - 1TB Patriot P300 M.2
 ## More Images
 ### Dark Mode & White Mode
-![Theme.png](readme-assets/Theme.png)
 
+
+<img src="readme-assets/Theme.png" alt="Image for 2 Thems (White and Dark)" width="489"/>
 
 
