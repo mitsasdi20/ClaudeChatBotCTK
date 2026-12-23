@@ -29,3 +29,6 @@ The project is currently a work in progress, with more features and improvements
 - 16GB DDR4 (G.Skill)
 - AsRock A520M-HVS
 - 1TB Patriot P300 M.2
+
+
+
