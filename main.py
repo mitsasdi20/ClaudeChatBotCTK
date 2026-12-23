@@ -50,6 +50,12 @@ def send(event=None):
         btn_send.configure(state="disabled", text="Claude is thinking...")
         threading.Thread(target=stream, args=(Personas[seg_sys.get()],), daemon=True).start()
 
+def clear():
+    ent_msg.delete(0, "end")
+    chat.delete("1.0", "end")
+    messages.clear()
+    btn_send.configure(state="normal", text="Send")
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -#
 
 seg_sys = ctk.CTkSegmentedButton(
@@ -79,6 +85,13 @@ btn_send = ctk.CTkButton(
     command=send,
 )
 btn_send.pack(padx=10, pady=10)
+
+btn_clear = ctk.CTkButton(
+    window,
+    text="Clear",
+    command=clear,
+)
+btn_clear.pack(pady=10)
 
 # ---------------------------------------------------------------------------------------------------------------------#
 window.bind('<Return>', send)
