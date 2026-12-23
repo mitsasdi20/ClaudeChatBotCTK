@@ -40,12 +40,15 @@ def add(text):
 
 def send(event=None):
     question=ent_msg.get()
-    ent_msg.delete(0, "end")
-    add(f"\n User: {question}\n")
-    messages.append({"role": "user", "content": question})
-    add(f"Bot ({seg_sys.get()}):")
-    btn_send.configure(state="disabled", text="Claude is thinking...")
-    threading.Thread(target=stream, args=(Personas[seg_sys.get()],), daemon=True).start()
+    if question == 'exit':
+        window.quit()
+    else:
+        ent_msg.delete(0, "end")
+        add(f"\n User: {question}\n")
+        messages.append({"role": "user", "content": question})
+        add(f"Bot ({seg_sys.get()}):")
+        btn_send.configure(state="disabled", text="Claude is thinking...")
+        threading.Thread(target=stream, args=(Personas[seg_sys.get()],), daemon=True).start()
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -#
 
@@ -66,7 +69,7 @@ chat.pack(padx=10, pady=10)
 ent_msg = ctk.CTkEntry(
     window,
     placeholder_text="Type a message to send",
-    width=400,
+    width=450,
 )
 ent_msg.pack(padx=10, pady=10)
 
