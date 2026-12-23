@@ -30,8 +30,8 @@ Personas = {
 messages = []
 
 def stream(ai):
-    with client.messages.stream(model=MODEL, max_tokens=1000, system=ai, messages=messages) as souvlaki:
-        for words in souvlaki.text_stream:
+    with client.messages.stream(model=MODEL, max_tokens=1000, system=ai, messages=messages) as s:
+        for words in s.text_stream:
             window.after(0, add, words)
             btn_send.configure(state="enabled", text="Send")
 
