@@ -1,8 +1,5 @@
 # ClaudeChatBotCTK
-## Work In Progress...
-![img.png](readme-assets/img.png)
-
-Screenshot from the app
+![App.gif](readme-assets/App.gif)
 
 ## Description
 
@@ -29,6 +26,9 @@ The project is currently a work in progress, with more features and improvements
 - 16GB DDR4 (G.Skill)
 - AsRock A520M-HVS
 - 1TB Patriot P300 M.2
+## More Images
+### Dark Mode & White Mode
+![Theme.png](readme-assets/Theme.png)
 
 
 
